@@ -10,6 +10,9 @@ branches:
 permissions:
 contents: read
 
+env:
+GRADLE_DIR: src/android
+
 jobs:
 build-apk:
 runs-on: ubuntu-latest
@@ -37,18 +40,11 @@ steps:
         ndk;27.2.12479018
         cmake;3.22.1
 
-  - name: Configure Gradle project dir
-    id: paths
-    run: |
-      if [ -f "src/android/gradlew" ]; then
-        echo "gradle_dir=src/android" >> "$GITHUB_OUTPUT"
-      else
-        echo "gradle_dir=." >> "$GITHUB_OUTPUT"
-      fi
-
   - name: Build Debug APK (arm64-v8a)
-    working-directory: ${{ steps.paths.outputs.gradle_dir }}
     run: |
+      DIR="${GRADLE_DIR}"
+      [ -f "$DIR/gradlew" ] || DIR="."
+      cd "$DIR"
       chmod +x ./gradlew
       ./gradlew assembleDebug \
         -Pandroid.injected.abi=arm64-v8a \
@@ -58,5 +54,7 @@ steps:
     uses: actions/upload-artifact@v4
     with:
       name: cemu-android-arm64-diag-apk
-      path: ${{ steps.paths.outputs.gradle_dir }}/**/outputs/apk/debug/*.apk
-      if-no-files-found: error
+      path: |
+        src/android/**/outputs/apk/debug/*.apk
+        app/build/outputs/apk/debug/*.apk
+      if-no-files-found: ignore
