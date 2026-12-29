@@ -3,7 +3,9 @@ name: Cemu Android Vulkan Diag APK
 on:
 workflow_dispatch:
 push:
-branches: [ "android-port", "vulkan-diag/**" ]
+branches:
+  - android-port
+  - "vulkan-diag/**"
 
 permissions:
 contents: read
