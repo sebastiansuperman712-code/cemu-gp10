@@ -672,7 +672,7 @@ bool PPCRecompilerImlGen_BC(ppcImlGenContext_t* ppcImlGenContext, uint32 opcode)
 			else
 			{
 				// far jump
-				debug_printf("PPCRecompilerImlGen_BC(): Far jump not supported yet");
+				cemuLog_logDebug(LogType::Force, "PPCRecompilerImlGen_BC(): Far jump not supported yet at 0x{:08x}", ppcImlGenContext->ppcAddressOfCurrentInstruction);
 				return false;
 			}
 		}
