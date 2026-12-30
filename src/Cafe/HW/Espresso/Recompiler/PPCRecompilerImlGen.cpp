@@ -2951,7 +2951,14 @@ bool PPCIMLGen_FillBasicBlock(ppcImlGenContext_t& ppcImlGenContext, PPCBasicBloc
 
 		if (PPCRecompiler_decodePPCInstruction(&ppcImlGenContext))
 		{
-			cemuLog_logDebug(LogType::Force, "PPCRecompiler: Unsupported instruction at 0x{:08x} (raw=0x{:08x})", addressOfCurrentInstruction, *ppcImlGenContext.currentInstruction);
+			static uint32 s_lastUnsupportedAddr = 0;
+					if (addressOfCurrentInstruction != s_lastUnsupportedAddr)
+					{
+						s_lastUnsupportedAddr = addressOfCurrentInstruction;
+						uint32 rawWord = *ppcImlGenContext.currentInstruction;
+						uint32 swappedWord = CPU_swapEndianU32(rawWord);
+						cemuLog_logDebug(LogType::Force, "PPCRecompiler: Unsupported instruction at 0x{:08x} (ppc=0x{:08x}, raw=0x{:08x})", addressOfCurrentInstruction, swappedWord, rawWord);
+					}
 			ppcImlGenContext.currentOutputSegment = nullptr;
 			return false;
 		}
