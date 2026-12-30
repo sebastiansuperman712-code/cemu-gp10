@@ -2951,7 +2951,7 @@ bool PPCIMLGen_FillBasicBlock(ppcImlGenContext_t& ppcImlGenContext, PPCBasicBloc
 
 		if (PPCRecompiler_decodePPCInstruction(&ppcImlGenContext))
 		{
-			static uint32 s_lastUnsupportedAddr = 0;
+			thread_local uint32 s_lastUnsupportedAddr = 0;
 					if (addressOfCurrentInstruction != s_lastUnsupportedAddr)
 					{
 						s_lastUnsupportedAddr = addressOfCurrentInstruction;
