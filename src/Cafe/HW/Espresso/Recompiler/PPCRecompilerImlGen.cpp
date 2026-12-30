@@ -2951,7 +2951,7 @@ bool PPCIMLGen_FillBasicBlock(ppcImlGenContext_t& ppcImlGenContext, PPCBasicBloc
 
 		if (PPCRecompiler_decodePPCInstruction(&ppcImlGenContext))
 		{
-			cemuLog_logDebug(LogType::Force, "PPCRecompiler: Unsupported instruction at 0x{:08x}", addressOfCurrentInstruction);
+			cemuLog_logDebug(LogType::Force, "PPCRecompiler: Unsupported instruction at 0x{:08x} (raw=0x{:08x})", addressOfCurrentInstruction, *ppcImlGenContext.currentInstruction);
 			ppcImlGenContext.currentOutputSegment = nullptr;
 			return false;
 		}
