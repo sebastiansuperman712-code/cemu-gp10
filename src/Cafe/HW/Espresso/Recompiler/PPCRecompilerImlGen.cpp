@@ -1926,6 +1926,14 @@ bool PPCRecompiler_decodePPCInstruction(ppcImlGenContext_t* ppcImlGenContext)
 		ppcImlGenContext->hasFPUInstruction = true;
 		break;
 	case 4: // opcode category - paired single
+		{
+			thread_local uint32 s_lastPsFailAddr = 0;
+			if (opcode == 0x10073040 && ppcImlGenContext->ppcAddressOfCurrentInstruction != s_lastPsFailAddr)
+			{
+				s_lastPsFailAddr = ppcImlGenContext->ppcAddressOfCurrentInstruction;
+				cemuLog_logDebug(LogType::Force, "PS_CHECK: addr=0x{:08x} op=0x{:08x} b30_5={} b25_5={}", ppcImlGenContext->ppcAddressOfCurrentInstruction, opcode, PPC_getBits(opcode, 30, 5), PPC_getBits(opcode, 25, 5));
+			}
+		}
 		switch (PPC_getBits(opcode, 30, 5))
 		{
 		case 0: // subcategory compare
