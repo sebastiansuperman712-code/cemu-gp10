@@ -646,7 +646,10 @@ bool PPCRecompilerImlGen_BC(ppcImlGenContext_t* ppcImlGenContext, uint32 opcode)
 	if( useDecrementer )
 	{
 		if( ignoreCondition == false )
-			cemuLog_logDebug(LogType::Force, "BC_FAIL: useDec+cond at 0x{:08x} BO={} BI={}", ppcImlGenContext->ppcAddressOfCurrentInstruction, BO, BI); return false; // not supported for the moment
+		{
+		    cemuLog_logDebug(LogType::Force, "BC_FAIL: useDec+cond at 0x{:08x} BO={} BI={}", ppcImlGenContext->ppcAddressOfCurrentInstruction, BO, BI);
+		    return false; // not supported for the moment
+		}
 		IMLReg ctrRegister = PPCRecompilerImlGen_loadRegister(ppcImlGenContext, PPCREC_NAME_SPR0+SPR_CTR);
 		IMLReg tmpBoolReg = _GetRegTemporaryS8(ppcImlGenContext, 1);
 		ppcImlGenContext->emitInst().make_r_r_s32(IMLOperation::OP_SUB, ctrRegister, ctrRegister, 1);
@@ -660,7 +663,10 @@ bool PPCRecompilerImlGen_BC(ppcImlGenContext_t* ppcImlGenContext, uint32 opcode)
 		{
 			// branch always, no condition and no decrementer
 			// not supported
-			cemuLog_logDebug(LogType::Force, "BC_FAIL: ignoreCond at 0x{:08x} BO={} BI={}", ppcImlGenContext->ppcAddressOfCurrentInstruction, BO, BI); return false;
+			{
+			    cemuLog_logDebug(LogType::Force, "BC_FAIL: ignoreCond at 0x{:08x} BO={} BI={}", ppcImlGenContext->ppcAddressOfCurrentInstruction, BO, BI);
+			    return false;
+			}
 		}
 		else
 		{
