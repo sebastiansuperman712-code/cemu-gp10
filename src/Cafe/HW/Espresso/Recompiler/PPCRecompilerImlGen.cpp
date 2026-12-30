@@ -2273,6 +2273,8 @@ bool PPCRecompiler_decodePPCInstruction(ppcImlGenContext_t* ppcImlGenContext)
 		case 32:
 			PPCRecompilerImlGen_CMP(ppcImlGenContext, opcode, true); // CMPL
 			break;
+		case 470: // DCBI (cache invalidate hint)
+			break;
 		case 40:
 			if (PPCRecompilerImlGen_SUBF(ppcImlGenContext, opcode) == false)
 				unsupportedInstructionFound = true;
