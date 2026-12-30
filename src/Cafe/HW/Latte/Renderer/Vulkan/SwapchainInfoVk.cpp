@@ -453,5 +453,6 @@ VkSwapchainCreateInfoKHR SwapchainInfoVk::CreateSwapchainCreateInfo(VkSurfaceKHR
 	createInfo.clipped = VK_TRUE;
 
 	cemuLog_logDebug(LogType::Force, "vulkan presentation mode: {}", createInfo.presentMode);
+	cemuLog_logDebug(LogType::Force, "swapchain extent: {}x{} format: {}", createInfo.imageExtent.width, createInfo.imageExtent.height, createInfo.imageFormat);
 	return createInfo;
 }
