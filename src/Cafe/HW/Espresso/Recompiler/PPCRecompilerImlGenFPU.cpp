@@ -1683,8 +1683,8 @@ bool PPCRecompilerImlGen_PS_MERGE11(ppcImlGenContext_t* ppcImlGenContext, uint32
 
 bool PPCRecompilerImlGen_PS_CMPO0(ppcImlGenContext_t* ppcImlGenContext, uint32 opcode)
 {
-	// Not implemented
-	return false;
+	// TODO(android): verify ordered NaN/FPSCR behavior vs PS_CMPU0
+	return PPCRecompilerImlGen_PS_CMPU0(ppcImlGenContext, opcode);
 }
 
 bool PPCRecompilerImlGen_PS_CMPU0(ppcImlGenContext_t* ppcImlGenContext, uint32 opcode)
